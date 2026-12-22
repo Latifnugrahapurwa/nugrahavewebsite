@@ -55,13 +55,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. Synchronized Before / After Interactive Slider
+  const baFrame = document.querySelector('.ba-frame');
   const baRange = document.getElementById('baRange');
-  const baAfter = document.getElementById('baAfter');
-  const baHandle = document.getElementById('baHandle');
   const baPills = document.querySelectorAll('.ba-pill');
   const baBeforeHead = document.getElementById('baBeforeHead');
   const baAfterHead = document.getElementById('baAfterHead');
-  const baAfterBadge = document.getElementById('baAfterBadge');
+  const baModeChip = document.getElementById('baModeChip');
   const baAfterDesc = document.getElementById('baAfterDesc');
 
   const modes = {
@@ -70,22 +69,22 @@ document.addEventListener('DOMContentLoaded', () => {
     'shake': { badge: 'SHAKE + BLUR', title: 'IMPACT TRANSITION', desc: 'RGB split halus dan directional blur untuk perpindahan klip penuh energi.' }
   };
 
-  if (baRange && baAfter && baHandle) {
-    baRange.addEventListener('input', () => {
-      const val = baRange.value;
-      baAfter.style.clipPath = `inset(0 0 0 ${val}%)`;
-      baHandle.style.left = `${val}%`;
-    });
+  if (baFrame && baRange) {
+    const syncPos = () => baFrame.style.setProperty('--ba-pos', `${baRange.value}%`);
+    syncPos();
+    baRange.addEventListener('input', syncPos);
   }
   baPills.forEach(pill => {
     pill.addEventListener('click', () => {
       baPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-      const m = modes[pill.dataset.mode];
+      const key = pill.dataset.mode;
+      const m = modes[key];
       if (!m) return;
+      if (baFrame) baFrame.setAttribute('data-ba-mode', key);
       if (baBeforeHead) baBeforeHead.textContent = m.title;
       if (baAfterHead) baAfterHead.textContent = m.title;
-      if (baAfterBadge) baAfterBadge.textContent = m.badge;
+      if (baModeChip) baModeChip.textContent = m.badge;
       if (baAfterDesc) baAfterDesc.textContent = m.desc;
     });
   });
