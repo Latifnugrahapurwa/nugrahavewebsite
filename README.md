@@ -1,15 +1,9 @@
-# Nugrahave Website (Multi-Page)
+# Nugrahave Website (Multi-Page v2)
 
-Struktur website **Nugrahave** yang sudah dipecah agar mudah diedit, dirawat, dan dikembangkan saat installer `.exe` sudah siap dirilis.
+Versi yang sudah diselaraskan agar tampilan Hero, Panel Interaktif, dan Before/After slider setajam versi 1-file HTML, namun tetap rapi dalam struktur multi-file.
 
-## Struktur Folder
-- `index.html` — Beranda utama (Hero, Panel Interaktif, Preset Showcase, Before/After Slider, FAQ)
-- `download.html` — Halaman khusus unduh installer `.exe`, perintah clone GitHub, dan Changelog
-- `about.html` — Halaman Tentang Nugrahave, visi, dan roadmap
-- `css/styles.css` — Seluruh tema *modern frosted glassmorphism* & animasi
-- `js/main.js` — Logika interaktif (sliding tab pill, kontrol MOGRT, slider Before/After, modal, FAQ)
-
-## Cara Edit Cepat
-1. **Mengganti tautan download `.exe`:** Buka `download.html`, cari bagian `Windows Installer (.exe)`, lalu ganti `href="#"` pada tombol **Download Setup.exe** dengan URL installer kamu (misalnya GitHub Releases).
-2. **Menambah catatan update:** Tambahkan blok `.changelog-item` baru di bagian `#changelog` pada `download.html`.
-3. **Menyesuaikan warna / tema:** Edit variabel CSS di bagian paling atas file `css/styles.css` (`:root`).
+## Pembaruan Utama di v2
+- **Hero Glass Card & 3 Micro-Stats Strip** (`60 FPS Fluid`, `Drag & Drop`, `MOGRT Bersih`).
+- **Panel Interaktif Lebih Kaya** dengan preview kotak/bar animasi di dalam *chip*, sub-label kategori (`Transition`, `MOGRT Pack`, `FX Overlay`), *timeline scrubber* `Auto-Sync`, dan *floating badges* yang tidak menumpuk.
+- **Before vs After Slider Tersinkronisasi** sehingga teks tidak bertumpuk atau terpotong saat digeser.
+- **Workflow & Compatibility + Showreel Player** sudah masuk kembali di `index.html`.

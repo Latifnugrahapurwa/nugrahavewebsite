@@ -1,5 +1,5 @@
 /* =========================================================
-   NUGRAHAVE — Interactive Logic (Vanilla JS)
+   NUGRAHAVE — Interactive Logic (Vanilla JS v2)
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Sliding Pill Tab Switcher (Presets <-> Edit / MOGRT)
@@ -47,19 +47,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = mockupWrap.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      mockupPanel.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+      mockupPanel.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
     });
     mockupWrap.addEventListener('mouseleave', () => {
       mockupPanel.style.transform = 'rotateY(0deg) rotateX(0deg)';
     });
   }
 
-  // 4. Before / After Interactive Slider
+  // 4. Synchronized Before / After Interactive Slider
   const baRange = document.getElementById('baRange');
   const baAfter = document.getElementById('baAfter');
   const baHandle = document.getElementById('baHandle');
   const baPills = document.querySelectorAll('.ba-pill');
-  const baAfterLabel = document.getElementById('baAfterText');
+  const baBeforeHead = document.getElementById('baBeforeHead');
+  const baAfterHead = document.getElementById('baAfterHead');
+  const baAfterBadge = document.getElementById('baAfterBadge');
+  const baAfterDesc = document.getElementById('baAfterDesc');
+
+  const modes = {
+    'color': { badge: 'COLOR & GLOW', title: 'CINEMATIC LOOK', desc: 'Kontras tajam, gradasi cyan-violet halus, dan kedalaman warna instan.' },
+    'title': { badge: 'KINETIC TITLE', title: 'MOTION TYPE', desc: 'Tipografi kinetik bersih siap edit langsung dari panel MOGRT.' },
+    'shake': { badge: 'SHAKE + BLUR', title: 'IMPACT TRANSITION', desc: 'RGB split halus dan directional blur untuk perpindahan klip penuh energi.' }
+  };
 
   if (baRange && baAfter && baHandle) {
     baRange.addEventListener('input', () => {
@@ -72,19 +81,44 @@ document.addEventListener('DOMContentLoaded', () => {
     pill.addEventListener('click', () => {
       baPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-      if (baAfterLabel) baAfterLabel.textContent = pill.dataset.mode;
+      const m = modes[pill.dataset.mode];
+      if (!m) return;
+      if (baBeforeHead) baBeforeHead.textContent = m.title;
+      if (baAfterHead) baAfterHead.textContent = m.title;
+      if (baAfterBadge) baAfterBadge.textContent = m.badge;
+      if (baAfterDesc) baAfterDesc.textContent = m.desc;
     });
   });
 
-  // 5. FAQ Accordion
+  // 5. Showreel Demo Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const reelFill = document.getElementById('reelFill');
+  const reelTime = document.getElementById('reelTime');
+  let playing = false, sec = 3, timer = null;
+  if (playBtn && reelFill && reelTime) {
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? '❚❚' : '▶';
+      if (playing) {
+        timer = setInterval(() => {
+          sec = (sec + 1) % 16;
+          reelFill.style.width = `${(sec / 15) * 100}%`;
+          reelTime.textContent = `00:${String(sec).padStart(2, '0')} / 00:15`;
+        }, 1000);
+      } else {
+        clearInterval(timer);
+      }
+    });
+  }
+
+  // 6. FAQ Accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
+      btn.closest('.faq-item').classList.toggle('open');
     });
   });
 
-  // 6. Download Modal + Copy Path
+  // 7. Download Modal + Copy Button
   const modal = document.getElementById('downloadModal');
   document.querySelectorAll('[data-open-modal]').forEach(el => {
     el.addEventListener('click', (e) => {
@@ -93,23 +127,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   document.querySelectorAll('[data-close-modal]').forEach(el => {
-    el.addEventListener('click', () => {
-      if (modal) modal.classList.remove('open');
-    });
+    el.addEventListener('click', () => modal?.classList.remove('open'));
   });
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-  }
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
 
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const text = btn.dataset.copy;
-      navigator.clipboard?.writeText(text).catch(() => {});
-      const original = btn.textContent;
+      navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {});
+      const orig = btn.textContent;
       btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = original, 1600);
+      setTimeout(() => btn.textContent = orig, 1600);
     });
   });
 });

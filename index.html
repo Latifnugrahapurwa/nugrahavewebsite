@@ -14,11 +14,12 @@
   </div>
 
   <header class="navbar glass">
-    <a href="index.html" class="brand"><span class="brand-dot"></span> Nugrahave</a>
+    <a href="index.html" class="brand"><span class="brand-dot">N</span> Nugrahave</a>
     <nav class="nav-links">
       <a href="index.html" class="active">Beranda</a>
       <a href="index.html#presets">Presets</a>
-      <a href="index.html#compare">Before / After</a>
+      <a href="index.html#compare">Before/After</a>
+      <a href="index.html#workflow">Workflow</a>
       <a href="download.html" class="">Download</a>
       <a href="about.html" class="">About Us</a>
     </nav>
@@ -26,71 +27,111 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero Glass Card -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge-pill glass">✨ Ekstensi Adobe Premiere Pro • Menuju Installer .exe</span>
-          <h1>Edit Faster. <br /><span class="gradient-text">Animate Seamless.</span></h1>
-          <p class="lead">
-            Nugrahave menghadirkan koleksi preset transisi, kinetic titles, dan kontrol MOGRT modern dalam satu panel kaca yang ringan, cepat, dan langsung drag-and-drop ke timeline Premiere Pro.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" data-open-modal>Download Installer (.exe)</button>
-            <a href="https://github.com/Latifnugrahapurwa/nugrahave" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
+      <div class="container">
+        <div class="hero-card glass">
+          <div>
+            <span class="badge-pill"><span class="dot-live"></span> Ekstensi CEP Premiere Pro • Menuju Installer .exe</span>
+            <h1>Edit Faster. <br /><span class="gradient-text">Animate Seamless.</span></h1>
+            <p class="lead">
+              Nugrahave adalah ekstensi Adobe Premiere Pro modern yang menggabungkan koleksi Presets, transisi mulus, dan kontrol MOGRT bersih dalam satu panel ala Mister Horse—ringan, intuitif, dan segera hadir sebagai aplikasi desktop mandiri (.exe).
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-open-modal>Download Installer (.exe)</button>
+              <a href="https://github.com/Latifnugrahapurwa/nugrahave" target="_blank" rel="noopener" class="btn btn-ghost">View Source Code</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-mini">
+                <strong>60 FPS Fluid</strong>
+                <span>Animasi Halus</span>
+              </div>
+              <div class="stat-mini">
+                <strong>Drag &amp; Drop</strong>
+                <span>Langsung Timeline</span>
+              </div>
+              <div class="stat-mini">
+                <strong>MOGRT Bersih</strong>
+                <span>Tanpa JSON Ribet</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="mockup-wrap">
-          <div class="float-badge glass fb-1">⚡ 60 FPS Fluid</div>
-          <div class="float-badge glass fb-2">🎛️ Keyframe Ready</div>
+          <div class="mockup-wrap">
+            <div class="float-badge fb-1">● Keyframe Ready</div>
+            <div class="float-badge fb-2">● 60 FPS Fluid</div>
+            <div class="float-badge fb-3">● Zero Lag Engine</div>
 
-          <div class="mockup-panel glass">
-            <div class="mockup-top">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <div class="mockup-ver">Nugrahave Panel v1.0</div>
-            </div>
-
-            <div class="tab-bar">
-              <div class="tab-indicator"></div>
-              <button class="tab-btn active" data-target="tabPresets">Presets</button>
-              <button class="tab-btn" data-target="tabEdit">Edit / MOGRT</button>
-            </div>
-
-            <div class="tab-stage">
-              <div class="tab-pane active" id="tabPresets">
-                <div class="preset-mini-grid">
-                  <div class="preset-chip">Smooth Zoom</div>
-                  <div class="preset-chip">Whip Pan</div>
-                  <div class="preset-chip">Kinetic Title</div>
-                  <div class="preset-chip">RGB Glitch</div>
+            <div class="mockup-panel">
+              <div class="mockup-top">
+                <div class="mockup-title">
+                  <div class="dots"><span></span><span></span><span></span></div>
+                  <span>Nugrahave Panel</span>
                 </div>
-                <div class="mini-timeline">
-                  <div class="mini-clip c1"></div>
-                  <div class="mini-clip c2"></div>
-                  <div class="playhead"></div>
-                </div>
+                <div class="mockup-ver">Nugrahave v1.0</div>
               </div>
 
-              <div class="tab-pane" id="tabEdit">
-                <div class="mogrt-preview">
-                  <span id="mogrtText">NUGRAHAVE</span>
+              <div class="tab-bar">
+                <div class="tab-indicator"></div>
+                <button class="tab-btn active" data-target="tabPresets">Presets</button>
+                <button class="tab-btn" data-target="tabEdit">Edit / MOGRT</button>
+              </div>
+
+              <div class="tab-stage">
+                <div class="tab-pane active" id="tabPresets">
+                  <div class="preset-mini-grid">
+                    <div class="preset-chip">
+                      <div class="chip-preview"><div class="chip-box"></div></div>
+                      <strong>Smooth Zoom</strong>
+                      <small>Transition</small>
+                    </div>
+                    <div class="preset-chip">
+                      <div class="chip-preview"><div class="chip-bar"></div></div>
+                      <strong>Whip Pan</strong>
+                      <small>Transition</small>
+                    </div>
+                    <div class="preset-chip">
+                      <div class="chip-preview"><span class="chip-word">KINETIC</span></div>
+                      <strong>Kinetic Title</strong>
+                      <small>MOGRT Pack</small>
+                    </div>
+                    <div class="preset-chip">
+                      <div class="chip-preview"><span class="chip-word" style="color:#a855f7;">GLITCH</span></div>
+                      <strong>RGB Glitch</strong>
+                      <small>FX Overlay</small>
+                    </div>
+                  </div>
+                  <div class="timeline-head">
+                    <span>TIMELINE SCRUB</span>
+                    <span class="sync">● Auto-Sync</span>
+                  </div>
+                  <div class="mini-timeline">
+                    <div class="mini-clip c1"></div>
+                    <div class="mini-clip c2"></div>
+                    <div class="playhead"></div>
+                  </div>
                 </div>
-                <div class="control-row">
-                  <label for="ctrlScale">Scale</label>
-                  <input id="ctrlScale" type="range" min="70" max="140" value="100" />
-                </div>
-                <div class="control-row">
-                  <label for="ctrlBlur">Motion Blur</label>
-                  <input id="ctrlBlur" type="range" min="0" max="8" value="0" />
-                </div>
-                <div class="control-row">
-                  <span>Accent Color</span>
-                  <div class="swatches">
-                    <span class="swatch" style="background:#22d3ee" data-color="#22d3ee"></span>
-                    <span class="swatch" style="background:#a855f7" data-color="#a855f7"></span>
-                    <span class="swatch" style="background:#fb7185" data-color="#fb7185"></span>
-                    <span class="swatch" style="background:#34d399" data-color="#34d399"></span>
+
+                <div class="tab-pane" id="tabEdit">
+                  <div class="mogrt-preview">
+                    <span id="mogrtText">NUGRAHAVE</span>
+                  </div>
+                  <div class="control-row">
+                    <label for="ctrlScale">Scale</label>
+                    <input id="ctrlScale" type="range" min="70" max="140" value="100" />
+                  </div>
+                  <div class="control-row">
+                    <label for="ctrlBlur">Motion Blur</label>
+                    <input id="ctrlBlur" type="range" min="0" max="8" value="0" />
+                  </div>
+                  <div class="control-row">
+                    <span>Accent Color</span>
+                    <div class="swatches">
+                      <span class="swatch" style="background:#22d3ee" data-color="#22d3ee"></span>
+                      <span class="swatch" style="background:#a855f7" data-color="#a855f7"></span>
+                      <span class="swatch" style="background:#fb7185" data-color="#fb7185"></span>
+                      <span class="swatch" style="background:#34d399" data-color="#34d399"></span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -104,9 +145,9 @@
     <section id="presets">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Preset Library</span>
-          <h2>Satu Panel untuk Semua Kebutuhan Editing</h2>
-          <p>Dirancang agar editor video bisa mengeksekusi transisi dan tipografi tanpa membuang waktu menyusun keyframe dari nol.</p>
+          <span class="eyebrow">Koleksi Preset</span>
+          <h2>Pratinjau Kategori Siap Pakai</h2>
+          <p>Satu panel untuk transisi, tipografi kinetik, guncangan kamera, dan elemen callout sosial media.</p>
         </div>
         <div class="grid-4">
           <article class="card glass">
@@ -127,32 +168,96 @@
           <article class="card glass">
             <span class="card-tag">04 • SOCIAL</span>
             <h3>Social Callouts</h3>
-            <p>Lower thirds, subscribe prompt, dan elemen callout untuk YouTube & Reels.</p>
+            <p>Lower thirds, subscribe prompt, dan elemen callout untuk YouTube &amp; Reels.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Before / After -->
+    <!-- Synchronized Before vs After -->
     <section id="compare">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Interactive Preview</span>
-          <h2>Bandingkan <span class="gradient-text">Before & After</span></h2>
-          <p>Geser handle ke kiri atau kanan untuk melihat perbedaan klip mentah dengan sentuhan preset Nugrahave.</p>
+          <span class="eyebrow">Perbandingan Langsung</span>
+          <h2>Before vs <span class="gradient-text">After Preset</span></h2>
+          <p>Geser handle di tengah untuk membandingkan klip mentah (RAW) dengan hasil preset &amp; grading instan dari Nugrahave.</p>
         </div>
         <div class="ba-controls">
-          <button class="ba-pill active" data-mode="COLOR & GLOW">Color & Glow</button>
-          <button class="ba-pill" data-mode="KINETIC TITLE">Kinetic Title</button>
-          <button class="ba-pill" data-mode="SHAKE + BLUR">Shake + Blur</button>
+          <button class="ba-pill active" data-mode="color">Color &amp; Glow</button>
+          <button class="ba-pill" data-mode="title">Kinetic Title</button>
+          <button class="ba-pill" data-mode="shake">Shake + Blur</button>
         </div>
         <div class="ba-frame glass">
-          <div class="ba-layer ba-before">RAW CLIP</div>
-          <div class="ba-layer ba-after" id="baAfter"><span id="baAfterText">COLOR & GLOW</span></div>
-          <span class="ba-label left">BEFORE</span>
-          <span class="ba-label right">AFTER</span>
-          <div class="ba-handle" id="baHandle"></div>
+          <div class="ba-layer ba-before">
+            <span class="ba-sub-badge">ORIGINAL</span>
+            <div class="ba-heading" id="baBeforeHead">CINEMATIC LOOK</div>
+            <p class="ba-desc">Tampilan datar tanpa transisi, kontras, atau efek tambahan.</p>
+          </div>
+          <div class="ba-layer ba-after" id="baAfter">
+            <span class="ba-sub-badge" id="baAfterBadge">COLOR &amp; GLOW</span>
+            <div class="ba-heading" id="baAfterHead">CINEMATIC LOOK</div>
+            <p class="ba-desc" id="baAfterDesc">Kontras tajam, gradasi cyan-violet halus, dan kedalaman warna instan.</p>
+          </div>
+          <span class="ba-corner left">RAW Clip</span>
+          <span class="ba-corner right">With Nugrahave Preset</span>
+          <div class="ba-handle" id="baHandle"><div class="ba-knob">⇄</div></div>
           <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Before and After slider" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow & Compatibility -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built for Your Workflow</span>
+          <h2>Kompatibilitas &amp; Keunggulan Teknis</h2>
+        </div>
+        <div class="grid-4">
+          <article class="card glass">
+            <span class="card-tag">PREMIERE PRO</span>
+            <h3>2023 – 2026</h3>
+            <p>Terintegrasi langsung sebagai panel CEP di dalam workspace editing.</p>
+          </article>
+          <article class="card glass">
+            <span class="card-tag">SISTEM</span>
+            <h3>Windows 10 / 11</h3>
+            <p>Dukungan 64-bit penuh menuju installer desktop mandiri (.exe).</p>
+          </article>
+          <article class="card glass">
+            <span class="card-tag">KECEPATAN</span>
+            <h3>Drag &amp; Drop</h3>
+            <p>Tarik preset dan elemen langsung ke timeline tanpa render lambat.</p>
+          </article>
+          <article class="card glass">
+            <span class="card-tag">ORGANISASI</span>
+            <h3>Smart MOGRT</h3>
+            <p>Pengelompokan folder rapi tanpa string JSON mentah di panel edit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showreel Player -->
+    <section id="showreel">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Demo Reel</span>
+          <h2>Lihat Nugrahave Beraksi</h2>
+          <p>Nanti cukup ganti kotak ini dengan tag <code>&lt;video&gt;</code> MP4 atau embed YouTube demo aslimu.</p>
+        </div>
+        <div class="showreel-box glass">
+          <div class="showreel-screen">
+            <div class="showreel-title">
+              <strong class="gradient-text">NUGRAHAVE SHOWREEL 2026</strong>
+              <span>Pratinjau animasi transisi, kinetic titles &amp; MOGRT</span>
+            </div>
+          </div>
+          <div class="showreel-controls">
+            <button class="play-toggle" id="reelPlayBtn" aria-label="Play or pause">▶</button>
+            <div class="reel-bar"><div class="reel-fill" id="reelFill"></div></div>
+            <span class="reel-time" id="reelTime">00:03 / 00:15</span>
+          </div>
         </div>
       </div>
     </section>
@@ -174,8 +279,8 @@
             <div class="faq-a">Pengembangan desktop installer .exe untuk Windows 10/11 sedang dalam roadmap v2.0. Pantau halaman Download untuk pembaruan terbaru.</div>
           </div>
           <div class="faq-item glass">
-            <button class="faq-q">Versi Premiere Pro apa saja yang didukung? <span>+</span></button>
-            <div class="faq-a">Nugrahave menargetkan Adobe Premiere Pro 2023 hingga 2026 di sistem operasi Windows 64-bit.</div>
+            <button class="faq-q">Bagaimana cara mengganti video demo &amp; link .exe nanti? <span>+</span></button>
+            <div class="faq-a">Cukup tempel URL GitHub Releases pada tombol di <code>download.html</code> dan gunakan tag <code>&lt;video&gt;</code> untuk demo showreel di <code>index.html</code>.</div>
           </div>
         </div>
       </div>
@@ -199,7 +304,7 @@
       <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
       <h3>Download Nugrahave (.exe)</h3>
       <p style="color: var(--muted); margin-top: 6px; font-size: 0.92rem;">
-        Versi installer Windows 10/11 (64-bit) sedang disiapkan. Saat ini kamu dapat menggunakan versi ekstensi CEP melalui GitHub.
+        Installer desktop Windows 10/11 (64-bit) sedang disiapkan. Saat ini kamu dapat mencoba ekstensi CEP langsung dari GitHub.
       </p>
       <div class="cli-box">
         <span>git clone https://github.com/Latifnugrahapurwa/nugrahave.git</span>
